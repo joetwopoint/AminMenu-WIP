@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TwoPoint Admin Menu</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    html, body { background: transparent !important; background-color: transparent !important; overflow: hidden !important; }
+  </style>
+  <script>
+    // Extra hardening: force transparent backgrounds in Chromium/NUI
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        document.documentElement.style.background = 'transparent';
+        document.documentElement.style.backgroundColor = 'transparent';
+        document.body.style.background = 'transparent';
+        document.body.style.backgroundColor = 'transparent';
+      } catch (e) {}
+    });
+  </script>
+
+</head>
+<body>
+  <div class="tpBackdrop"></div>
+  <div class="tpCircuits"></div>
+
+  <!-- tiredEffect removed for transparent admin menu -->
+  <div id="toast" class="toast hidden">OK</div>
+
+  <div id="staminaWrap" class="stamina hidden">
+    <div class="stLabel">Stamina</div>
+    <div class="stBar"><div id="stFill" class="stFill"></div></div>
+    <div id="stPct" class="stPct">100%</div>
+  </div>
+
+  <!-- Death -->
+  <div id="death" class="panel hidden">
+    <div class="card">
+      <div class="title" id="deathTitle">You died</div>
+      <div class="subtitle" id="deathSubtitle">Press E to revive here or R to respawn at a hospital</div>
+      <div class="keys">
+        <div class="key"><span class="kbd">E</span><span>Revive here</span></div>
+        <div class="key"><span class="kbd">R</span><span>Choose hospital</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="hospitals" class="panel hidden">
+    <div class="card wide">
+      <div class="title">Choose a hospital</div>
+      <div class="subtitle">Click a hospital (or use ↑ ↓ and Enter). Esc/Back to return.</div>
+      <div id="hospitalList" class="list"></div>
+      <div class="row">
+        <button id="closeHospitals" class="btn secondary">Back</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Menu -->
+  <!-- Use the card itself as the root element so the NUI stays fully transparent outside the rounded panel. -->
+  <div id="menu" class="menuCard hidden">
+      <div class="menuHeader tpDragHandle">
+        <div class="brandBlock">
+          <img class="tpLogo" src="images/logo.png" alt="TwoPoint Development">
+          <div class="brandText">
+            <div class="brand" id="serverName">Server Name</div>
+            <div class="menuTitle" id="playerName">Player Name</div>
+          </div>
+        </div>
+        <div class="hdrBtns">
+          <button id="refresh" class="iconBtn" title="Refresh players">↻</button>
+          <button id="closeMenu" class="iconBtn" title="Close">✕</button>
+        </div>
+      </div>
+
+      <div class="menuBody">
+        <div class="tabs" id="tabs"></div>
+        <div class="content">
+          <div class="sectionTitleRow">
+            <div class="sectionTitle" id="sectionTitle">Player</div>
+            <div class="pill" id="pillHint"></div>
+          </div>
+          <div id="content" class="contentGrid"></div>
+        </div>
+      </div>
+
+      <div class="menuFooter">
+        <div class="hint">Esc / Backspace to close</div>
+        <div class="hint" id="permHint"></div>
+      </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

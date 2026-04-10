@@ -1,0 +1,512 @@
+
+/* --- TwoPoint transparent hardening overrides --- */
+html, body, #app, .menu {
+  background: transparent !important;
+}
+#tiredEffect, .tiredEffect,
+#tpBackdrop, .tpBackdrop,
+#tpCircuits, .tpCircuits {
+  display: none !important;
+}
+/* Ensure rounded clipping */
+.menuCard{
+  overflow: hidden;
+  border-radius: 22px;
+}
+
+
+/* --- TwoPoint UI hardening (responsive + no-overflow) --- */
+*{ box-sizing:border-box; }
+html,html, body{
+  width:100%; height:100%; margin:0; padding:0;
+  background: transparent !important;
+  overflow:hidden;
+}
+
+img,svg{ max-width:100%; height:auto; }
+button,input,select{ font:inherit; }
+
+/* Prevent horizontal scrolling from long content */
+.menuCard, .content, .tabs{ min-width:0; }
+.content{ overflow:auto; overflow-x:hidden; }
+.contentGrid{ min-width:0; }
+.cardAction{ min-width:0; }
+.cardTitle, .cardDesc, .pill, .tab, .tab *{ min-width:0; }
+
+/* Better wrapping for rows so controls never overlap */
+.row{ flex-wrap:wrap; align-items:flex-start; }
+.row > *{ min-width:0; }
+.input, .select{ flex:1 1 220px; max-width:100%; }
+.btn{ flex:0 0 auto; white-space:nowrap; }
+
+/* Title bar / hint row should wrap cleanly */
+.sectionTitleRow{ flex-wrap:wrap; gap:10px; }
+.sectionTitle{ max-width:70%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.pill{ max-width:45%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
+/* On smaller widths, let sidebar shrink a bit */
+@media (max-width: 1180px){
+  .tabs{ width:240px; }
+}
+@media (max-width: 1024px){
+  .tabs{ width:220px; }
+}
+
+
+:root{
+  --tp-black:#070708;
+  --tp-ink:#0c0c0f;
+  --tp-card:rgba(10,10,12,.88);
+  --tp-card2:rgba(12,12,16,.92);
+  --tp-text:rgba(255,255,255,.92);
+  --tp-muted:rgba(255,255,255,.66);
+
+  --tp-gold:#caa24a;
+  --tp-gold2:#f0d28a;
+  --tp-stroke:rgba(202,162,74,.22);
+  --tp-stroke2:rgba(202,162,74,.12);
+
+  --tp-shadow:0 18px 55px rgba(0,0,0,.55);
+  /* UI radius */
+  --tp-radius:26px;
+  --tp-radius2:30px;
+
+  /* Default window scale (can be adjusted in JS) */
+  --tp-scale: 1.08;
+}
+
+*{box-sizing:border-box}
+html,body{background:transparent !important;width:100%;height:100%;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,Arial,sans-serif}
+body{
+  overflow:hidden;
+  color:var(--tp-text);
+  background: transparent;
+}
+
+/* Ensure the NUI surface stays transparent outside the menu */
+#root,#menu{background:transparent !important;}
+
+.tpBackdrop{display:none !important;}
+
+
+.tpCircuits{display:none !important;}
+
+
+.hidden{display:none!important}
+
+/* Toast */
+.toast{
+  position:fixed; left:50%; top:22px; transform:translateX(-50%);
+  padding:10px 14px;
+  background:rgba(10,10,12,.88);
+  border:1px solid var(--tp-stroke);
+  border-radius:999px;
+  box-shadow:var(--tp-shadow);
+  font-weight:600;
+  letter-spacing:.2px;
+  z-index:40;
+}
+
+/* Stamina HUD */
+.stamina{
+  position:fixed; left:28px; bottom:28px;
+  display:flex; flex-direction:column;
+  gap:8px;
+  width:220px;
+  background:rgba(10,10,12,.65);
+  border:1px solid var(--tp-stroke2);
+  border-radius:16px;
+  padding:12px;
+  box-shadow:var(--tp-shadow);
+  backdrop-filter: blur(8px);
+  z-index:30;
+}
+.stLabel{font-size:12px; color:var(--tp-muted); letter-spacing:.22em; text-transform:uppercase}
+.stBar{height:10px; border-radius:999px; background:rgba(255,255,255,.10); overflow:hidden}
+.stFill{height:100%; width:100%; background:linear-gradient(90deg, var(--tp-gold), var(--tp-gold2))}
+.stPct{font-size:12px; color:rgba(255,255,255,.78)}
+
+/* Tired effect overlay */
+.tiredEffect{
+  position:fixed; inset:0;
+  background:
+    radial-gradient(800px 600px at 50% 50%, rgba(0,0,0,.25), rgba(0,0,0,.72)),
+    url("effect.png");
+  background-size:cover;
+  opacity:.55;
+  z-index:15;
+  pointer-events:none;
+}
+
+/* Panels (death/hospital) */
+.panel{
+  position:fixed; inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:35;
+}
+.card{
+  width:520px;
+  background:var(--tp-card);
+  border:1px solid var(--tp-stroke);
+  border-radius:var(--tp-radius2);
+  box-shadow:var(--tp-shadow);
+  padding:22px;
+  backdrop-filter: blur(10px);
+}
+.card.wide{width:640px}
+.title{font-size:22px; font-weight:800; letter-spacing:.4px}
+.subtitle{margin-top:6px; color:var(--tp-muted); line-height:1.35}
+.keys{display:flex; gap:14px; margin-top:16px; flex-wrap:wrap}
+.key{display:flex; align-items:center; gap:10px; padding:10px 12px; border:1px solid var(--tp-stroke2); border-radius:14px; background:rgba(255,255,255,.03)}
+.kbd{
+  min-width:34px; height:28px;
+  display:flex; align-items:center; justify-content:center;
+  border:1px solid var(--tp-stroke);
+  border-radius:10px;
+  color:var(--tp-gold2);
+  background:rgba(0,0,0,.35);
+  font-weight:800;
+}
+
+/* Hospital list */
+.list{
+  margin-top:14px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  max-height:320px;
+  overflow:auto;
+  padding-right:4px;
+}
+.item{
+  padding:12px 12px;
+  border-radius:14px;
+  border:1px solid var(--tp-stroke2);
+  background:rgba(255,255,255,.03);
+  cursor:pointer;
+  transition:transform .08s ease, border-color .12s ease, background .12s ease;
+}
+.item:hover{transform:translateY(-1px); border-color:rgba(202,162,74,.28)}
+.item.active{border-color:rgba(202,162,74,.55); background:rgba(202,162,74,.08)}
+
+/* Menu */
+.menu{
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: transparent !important;
+}
+
+
+.menuCard{
+  pointer-events: auto;
+  position: fixed;
+  top: 18px;
+  left: 18px;
+
+  /* Size + transform (drag/scale are driven via CSS vars set by JS) */
+  /* Default size (bigger, like vMenu) */
+  width: 840px;
+  max-width: calc(100vw - 36px);
+  height: min(720px, calc(100vh - 36px));
+  overflow: hidden;
+  border-radius: var(--tp-radius2);
+  /* Keep gameplay visible behind the panel */
+  background: rgba(10, 12, 16, 0.26);
+  border: 1px solid rgba(255,255,255,0.10);
+  box-shadow: 0 14px 40px rgba(0,0,0,0.45);
+  backdrop-filter: blur(14px);
+  transform: translate(var(--tp-x, 0px), var(--tp-y, 0px)) scale(var(--tp-scale));
+  transform-origin: top left;
+}
+
+/* Drag affordance */
+.menuHeader{user-select:none;}
+.tpDragHandle{cursor: grab;}
+.tpDragHandle.dragging{cursor: grabbing;}
+
+
+.menuHeader{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:16px 18px;
+  border-bottom:1px solid var(--tp-stroke2);
+  background:linear-gradient(180deg, rgba(202,162,74,.12), rgba(0,0,0,0));
+}
+.brandBlock{display:flex; align-items:center; gap:14px}
+.tpLogo{
+  width:44px;height:44px;
+  border-radius:14px;
+  border:1px solid var(--tp-stroke);
+  background:rgba(0,0,0,.35);
+  object-fit:cover;
+}
+.brandText{display:flex; flex-direction:column}
+.brand{
+  font-size:12px;
+  color:rgba(255,255,255,.72);
+  letter-spacing:.28em;
+  text-transform:uppercase;
+}
+.menuTitle{
+  font-size:18px;
+  font-weight:900;
+  letter-spacing:.6px;
+}
+
+.hdrBtns{display:flex; gap:10px}
+.iconBtn{
+  width:40px;height:40px;
+  border-radius:14px;
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--tp-stroke2);
+  color:rgba(255,255,255,.85);
+  cursor:pointer;
+  transition:transform .08s ease, border-color .12s ease, background .12s ease;
+}
+.iconBtn:hover{transform:translateY(-1px); border-color:rgba(202,162,74,.30); background:rgba(202,162,74,.08)}
+.iconBtn:active{transform:translateY(0px)}
+
+.menuBody{
+  flex:1;
+  display:flex;
+  min-height:0;
+}
+
+.tabs{
+  width:270px;
+  padding:14px;
+  border-right:1px solid var(--tp-stroke2);
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.tab{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 12px;
+  border-radius:16px;
+  border:1px solid var(--tp-stroke2);
+  background:rgba(255,255,255,.03);
+  cursor:pointer;
+  transition:transform .08s ease, border-color .12s ease, background .12s ease;
+}
+.tab:hover{transform:translateY(-1px); border-color:rgba(202,162,74,.26)}
+.tab.active{border-color:rgba(202,162,74,.55); background:rgba(202,162,74,.08)}
+.tag{
+  font-size:11px;
+  color:rgba(255,255,255,.70);
+  padding:4px 10px;
+  border-radius:999px;
+  border:1px solid var(--tp-stroke2);
+  background:rgba(0,0,0,.22);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+.content{
+  flex:1;
+  min-width:0;
+  padding:16px 18px;
+  overflow:auto;
+  overflow-x:hidden;
+}
+.sectionTitleRow{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:12px;
+}
+.sectionTitle{
+  font-size:18px;
+  font-weight:900;
+  letter-spacing:.4px;
+}
+.pill{
+  font-size:11px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.70);
+  border:1px solid var(--tp-stroke2);
+  background:rgba(0,0,0,.22);
+  padding:6px 10px;
+  border-radius:999px;
+}
+
+.contentGrid{
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  gap:12px;
+}
+@media (max-width: 980px){
+  .tabs{display:none}
+  .contentGrid{grid-template-columns:1fr}
+}
+
+.cardAction{
+  background:rgba(0,0,0,.26);
+  border:1px solid var(--tp-stroke2);
+  border-radius:var(--tp-radius);
+  padding:14px;
+}
+.cardTitle{font-weight:900; font-size:14px; letter-spacing:.2px}
+.cardDesc{margin-top:6px; color:var(--tp-muted); font-size:12.5px; line-height:1.35}
+
+.actions{display:flex; gap:10px; margin-top:12px; flex-wrap:wrap}
+.btn{
+  padding:10px 12px;
+  border-radius:14px;
+  border:1px solid var(--tp-stroke2);
+  background:rgba(255,255,255,.04);
+  color:rgba(255,255,255,.86);
+  font-weight:800;
+  cursor:pointer;
+  transition:transform .08s ease, border-color .12s ease, background .12s ease;
+}
+.btn:hover{transform:translateY(-1px); border-color:rgba(202,162,74,.30); background:rgba(202,162,74,.08)}
+.btn:active{transform:translateY(0)}
+.btn:disabled{opacity:.35; cursor:not-allowed}
+.btn.danger{border-color:rgba(255,120,120,.25)}
+.btn.danger:hover{border-color:rgba(255,120,120,.45); background:rgba(255,120,120,.10)}
+.btn.ghost{background:transparent}
+
+.row{ display:flex; gap:10px; align-items:center; margin-top:10px; }
+.col{ display:flex; flex-direction:column; gap:10px; margin-top:10px; }
+.input, .select{
+  flex:1;
+  padding:10px 12px;
+  border-radius:14px;
+  border:1px solid var(--tp-stroke2);
+  background:rgba(0,0,0,.22);
+  color:#fff;
+  outline:none;
+}
+.select option{ background:#111; }
+
+
+/* Only show theme backdrops while the menu is open */
+body.tp-open .tpBackdrop{display:none !important;}
+
+body.tp-open .tpCircuits{display:none !important;}
+
+
+
+/* Only show full theme background while menu is open */
+body.tp-open{ background: transparent !important; }
+
+
+
+
+/* --- TwoPoint Patch: Transparent gameplay background + block game inputs correctly --- */
+body.tp-open{
+  background: transparent !important;
+}
+body.tp-open .tpBackdrop{display:none !important;}
+
+
+
+/* --- TwoPoint: no full-screen dark backing, clean rounded edges --- */
+#menu{ background: transparent !important; }
+.menu{ background: transparent !important; }
+.menuCard{ border-radius: 32px; overflow:hidden; }
+
+
+/* TwoPoint Picker (vMenu-like categories + scroll) */
+.picker {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 12px;
+  width: 100%;
+  min-height: 240px;
+}
+.pickerCol {
+  background: rgba(0,0,0,0.18);
+  border: 1px solid rgba(255, 196, 71, 0.18);
+  border-radius: 14px;
+  overflow: hidden;
+  min-width: 0;
+}
+.pickerHdr {
+  padding: 10px 12px;
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+  border-bottom: 1px solid rgba(255, 196, 71, 0.14);
+}
+.pickerList {
+  max-height: 320px;
+  overflow: auto;
+  padding: 8px;
+}
+.pickerBtn {
+  width: 100%;
+  text-align: left;
+  padding: 10px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(0,0,0,0.15);
+  color: rgba(255,255,255,0.85);
+  cursor: pointer;
+  margin-bottom: 8px;
+}
+.pickerBtn:hover { background: rgba(255,255,255,0.06); }
+.pickerBtn.active {
+  background: rgba(255, 196, 71, 0.10);
+  border-color: rgba(255, 196, 71, 0.35);
+  color: rgba(255,255,255,0.95);
+}
+.pickerBtn .sub {
+  display:block;
+  margin-top:4px;
+  font-size: 11px;
+  color: rgba(255,255,255,0.55);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pickerSearch {
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(255, 196, 71, 0.14);
+}
+.pickerSearch input {
+  width: 100%;
+}
+.pickerFooter {
+  padding: 10px 12px;
+  border-top: 1px solid rgba(255, 196, 71, 0.14);
+  font-size: 12px;
+  color: rgba(255,255,255,0.7);
+}
+
+.menuBody{height: calc(100% - 86px); overflow:hidden; overscroll-behavior: contain;}
+
+*{box-sizing:border-box;}
+.menu, .menuBody{overflow-x:hidden;}
+
+.rangeWrap{display:flex; align-items:center; gap:10px; width:100%;}
+.range{flex:1; width:100%;}
+.rangeVal{min-width:44px; text-align:right; opacity:0.85; font-size:12px;}
+
+/* Nicer dark scrollbars (avoids bright white bar in some CEF builds) */
+*::-webkit-scrollbar{ width: 10px; height: 10px; }
+*::-webkit-scrollbar-track{ background: rgba(0,0,0,.20); }
+*::-webkit-scrollbar-thumb{
+  background: rgba(255,255,255,.12);
+  border-radius: 10px;
+  border: 2px solid rgba(0,0,0,0);
+  background-clip: padding-box;
+}
+*::-webkit-scrollbar-thumb:hover{ background: rgba(255,255,255,.18); }
+
+
+/* --- Force NUI transparency (kills black square) --- */
+html, body, #app, .menu, .menuWrap, .panel {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+body { overflow: hidden !important; }
